@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: AppConsumer
+  kafka:
+    ssl:
+      trust-store-location: classpath:truststore.jks
+      trust-store-password: changeit
+    consumer:
+      bootstrap-servers: ${BOOTSTRAP_SERVERS:localhost:9093}
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      group-id: ${CONSUMER_GROUP_ID:nifi-consumer-group}
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: SCRAM-SHA-512
+      sasl.jaas.config: "org.apache.kafka.common.security.scram.ScramLoginModule required username=\"kafka\" password=\"super_user\";"
+kafka:
+  topic: ${TOPIC:nifi-topic}
+
+server:
+  port: 8081
+

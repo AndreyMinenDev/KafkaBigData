@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: AppProducer
+  kafka:
+    ssl:
+      trust-store-location: classpath:truststore.jks
+      trust-store-password: changeit
+    producer:
+      bootstrap-servers: ${BOOTSTRAP_SERVERS:localhost:9093}
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: SCRAM-SHA-512
+      sasl.jaas.config: "org.apache.kafka.common.security.scram.ScramLoginModule required username=\"kafka\" password=\"super_user\";"
+
+kafka:
+  topic: ${TOPIC:nifi-topic}
+  produce_timeout: 5000
+
+server:
+  port: 8082
+

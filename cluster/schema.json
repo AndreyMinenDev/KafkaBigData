@@ -1,0 +1,1 @@
+{"schemaType": "JSON","schema": "{\"type\": \"object\",\"properties\": {\"id\":{\"type\":\"integer\"},\"name\":{ \"type\": \"string\"}, \"age\":{\"type\":\"intereg\"},\"email\":{\"type\":\"string\"}},\"required\": [\"id\",\"name\",\"age\",\"email\"]}"}

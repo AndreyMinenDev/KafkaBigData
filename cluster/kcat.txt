@@ -1,0 +1,6 @@
+kcat -L -b rc1a-kclmbgu44bnl0me1.mdb.yandexcloud.net:9091 \
+> -t nifi-topic  -X security.protocol=SASL_SSL \
+> -X sasl.mechanism=SCRAM-SHA-512 \
+> -X sasl.username="kafka" \
+> -X sasl.password="super_user" \
+> -X ssl.ca.location=YandexInternalRootCA.crt
